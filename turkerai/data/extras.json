@@ -1,0 +1,32 @@
+{
+ "embedding": {
+  "repo": "ggml-org/embeddinggemma-2-GGUF",
+  "path": "embeddinggemma-2-Q8_0.gguf",
+  "revision": "6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
+  "size": 309855456,
+  "sha256": "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135"
+ },
+ "image": {
+  "diffusion": {
+   "repo": "unsloth/Z-Image-Turbo-GGUF",
+   "path": "z-image-turbo-Q4_K_M.gguf",
+   "revision": "b40f712c569ecfff42f2307dcc43399ae1d71318",
+   "size": 3850130496,
+   "sha256": "4ab6bceb1f0b82c9e725f123848018eac662a6fc1d467c019e13e701afb7b55c"
+  },
+  "text": {
+   "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+   "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+   "size": 2497281120,
+   "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+  },
+  "vae": {
+   "repo": "Comfy-Org/z_image_turbo",
+   "path": "split_files/vae/ae.safetensors",
+   "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+   "size": 335304388,
+   "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "llama": {
+  "version": "b13368",
+  "source": "https://github.com/ggml-org/llama.cpp",
+  "builds": {
+   "windows-x64": {
+    "cuda13": [
+     {
+      "name": "llama-b13368-bin-win-cuda-13.5-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cuda-13.5-x64.zip",
+      "size": 229711961,
+      "sha256": "587ec596e095bfdfa796197e47a8cd7116e580bf654d853f46fa5dd6e4efe70e"
+     },
+     {
+      "name": "cudart-llama-bin-win-cuda-13.5-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-bin-win-cuda-13.5-x64.zip",
+      "size": 426314199,
+      "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba"
+     }
+    ],
+    "cuda12": [
+     {
+      "name": "llama-b13368-bin-win-cuda-12.4-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cuda-12.4-x64.zip",
+      "size": 389543210,
+      "sha256": "3295675782a69300436556f588fc56c3bd09200c6c9a259aca1114c0bcd56654"
+     },
+     {
+      "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "size": 391443627,
+      "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+     }
+    ],
+    "vulkan": [
+     {
+      "name": "llama-b13368-bin-win-vulkan-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip",
+      "size": 30696248,
+      "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07"
+     }
+    ],
+    "cpu": [
+     {
+      "name": "llama-b13368-bin-win-cpu-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cpu-x64.zip",
+      "size": 27446602,
+      "sha256": "6ddc1b22f4d41c191097cb1474e6ccc64d76f006c2b178cb04c61e64cddc103f"
+     }
+    ]
+   },
+   "windows-arm64": {
+    "vulkan": [
+     {
+      "name": "llama-b13368-bin-win-vulkan-arm64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-arm64.zip",
+      "size": 18888251,
+      "sha256": "2ec662c8493b390b331fd7ac5162a7841f8c41555422f30767326817c0947400"
+     }
+    ],
+    "cpu": [
+     {
+      "name": "llama-b13368-bin-win-cpu-arm64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cpu-arm64.zip",
+      "size": 15285060,
+      "sha256": "657c75770f99e64ad1be8714244af0889e68fa77cb12fc080867e497286c7598"
+     }
+    ]
+   },
+   "macos-arm64": {
+    "metal": [
+     {
+      "name": "llama-b13368-bin-macos-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-macos-arm64.tar.gz",
+      "size": 17629551,
+      "sha256": "615d610946ca893197d29d6fe4fced29db4a65aafc06c6883617902cdf8b066c"
+     }
+    ]
+   },
+   "linux-x64": {
+    "cuda13": [
+     {
+      "name": "llama-b13368-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "size": 227579048,
+      "sha256": "5e02a5c20816617e12a1a80bccb28adb796effd60a277280bedece458d7f3ebd"
+     },
+     {
+      "name": "cudart-llama-b13368-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-b13368-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "size": 444080035,
+      "sha256": "23b3f4a151e762dc15690450a4504b6d0e32cce441a6b6fbe9ae9c5cb3cb875d"
+     }
+    ],
+    "cuda12": [
+     {
+      "name": "llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "size": 242645820,
+      "sha256": "ded84158a9ea5af84349398dee449a17ab266584a2aa77ddfd1cf8dd7729cf82"
+     },
+     {
+      "name": "cudart-llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "size": 594379620,
+      "sha256": "c9bd3c9415eecbd5295e160845264d153e6715977be83b3469130d2900f5bc22"
+     }
+    ],
+    "vulkan": [
+     {
+      "name": "llama-b13368-bin-ubuntu-vulkan-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-vulkan-x64.tar.gz",
+      "size": 29003767,
+      "sha256": "cf3808175fe69d93f2b5283a9585638603cb61a7b4e6bb7e03fc2f8994ebddd5"
+     }
+    ],
+    "cpu": [
+     {
+      "name": "llama-b13368-bin-ubuntu-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+      "size": 24501903,
+      "sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+     }
+    ]
+   },
+   "linux-arm64": {
+    "vulkan": [
+     {
+      "name": "llama-b13368-bin-ubuntu-vulkan-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-vulkan-arm64.tar.gz",
+      "size": 24392530,
+      "sha256": "fc115b1915440b027e787cbeb323afca71c79f461ac3e264f0df744b0c4f31be"
+     }
+    ],
+    "cpu": [
+     {
+      "name": "llama-b13368-bin-ubuntu-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-arm64.tar.gz",
+      "size": 19904357,
+      "sha256": "d8d87879ea308f4f3e6bfcd2ed2b913e39da20d1da890958607be6aa51494580"
+     }
+    ]
+   }
+  }
+ },
+ "sd": {
+  "version": "master-1350-f8259ea",
+  "source": "https://github.com/leejet/stable-diffusion.cpp",
+  "builds": {
+   "windows-x64": {
+    "cuda12": [
+     {
+      "name": "sd-master-f8259ea-bin-win-cuda12-x64.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/sd-master-f8259ea-bin-win-cuda12-x64.zip",
+      "size": 469119321,
+      "sha256": "5ba59a400fc0a705368ba3b103c478682932959d658fd9faac7eeac55f36ef77"
+     },
+     {
+      "name": "cudart-sd-bin-win-cu12-x64.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/cudart-sd-bin-win-cu12-x64.zip",
+      "size": 563452046,
+      "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
+     }
+    ],
+    "vulkan": [
+     {
+      "name": "sd-master-f8259ea-bin-win-vulkan-x64.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/sd-master-f8259ea-bin-win-vulkan-x64.zip",
+      "size": 23989276,
+      "sha256": "1c0c07f201f05a115568c3bcc472d15943a17d15b852089993f256967c519024"
+     }
+    ],
+    "cpu": [
+     {
+      "name": "sd-master-f8259ea-bin-win-cpu-x64.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/sd-master-f8259ea-bin-win-cpu-x64.zip",
+      "size": 21075366,
+      "sha256": "18b41b207871ce1e2e17f1867da2721bd0285679682a1c360573b7187ec075b0"
+     }
+    ]
+   },
+   "macos-arm64": {
+    "metal": [
+     {
+      "name": "sd-master-f8259ea-bin-Darwin-macOS-26.7.3-arm64.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/sd-master-f8259ea-bin-Darwin-macOS-26.7.3-arm64.zip",
+      "size": 49979078,
+      "sha256": "e5e24243e6321cc908cb36a3348e8167289eb5a6162935408766089182b701cf"
+     }
+    ]
+   },
+   "linux-x64": {
+    "vulkan": [
+     {
+      "name": "sd-master-f8259ea-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/sd-master-f8259ea-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+      "size": 40649229,
+      "sha256": "d0af70cf5fc3d8517d46b1d5b3bac4180535057c6c970992869e67f0f2c83a41"
+     }
+    ],
+    "cpu": [
+     {
+      "name": "sd-master-f8259ea-bin-Linux-Ubuntu-24.04-x86_64.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1350-f8259ea/sd-master-f8259ea-bin-Linux-Ubuntu-24.04-x86_64.zip",
+      "size": 35495767,
+      "sha256": "4c7fe4efd2d6f43a1055334cec3ff78e1540a41e2b6693ce9cde37cb9e8637a2"
+     }
+    ]
+   }
+  }
+ }
+}
