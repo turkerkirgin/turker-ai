@@ -5,6 +5,7 @@ import os
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 
 ARGS = sys.argv[1:]
 
@@ -95,4 +96,12 @@ if "bellek" in option("-m") and int(option("-c")) > 4096:
 if "yabanci" in option("-m"):
     print("error: unknown model architecture: 'x'")
     sys.exit(1)
-ThreadingHTTPServer((option("--host"), int(option("--port"))), Handler).serve_forever()
+
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        """Skip the name lookup of HTTPServer, which takes half a minute on some Macs."""
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
+Server((option("--host"), int(option("--port"))), Handler).serve_forever()
