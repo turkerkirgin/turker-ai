@@ -1,8 +1,12 @@
 """Asking, streaming, branches, tools, files and failures, through the real HTTP interface."""
 
+import asyncio
 
 import pytest
 from helpers import ask, events, make_gguf, wait_for
+
+from turkerai import llm
+from turkerai.errors import AppError
 
 
 def test_answer_is_streamed_saved_and_titled(client, model):
@@ -103,3 +107,18 @@ def test_model_file_that_disappeared(client, model):
     from pathlib import Path
     Path(model["path"]).unlink()
     assert ask(client, "x", chat["id"], model=model["id"])["messages"][-1]["meta"]["error"]["code"] == "model_file_missing"
+
+
+@pytest.mark.parametrize(("local", "code"), [(True, "engine_crashed"), (False, "connection_failed")])
+async def test_answer_cut_off_by_a_clean_close_is_an_error(local, code):
+    async def cut_off(reader, writer):
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(b'HTTP/1.1 200 OK\r\nConnection: close\r\n\r\ndata: {"choices": [{"delta": {"content": "Yar"}}]}\n\n')
+        await writer.drain()
+        writer.close()
+
+    async with await asyncio.start_server(cut_off, "127.0.0.1", 0) as server:
+        endpoint = {"base_url": f"http://127.0.0.1:{server.sockets[0].getsockname()[1]}", "api_key": ""}
+        with pytest.raises(AppError) as caught:
+            await llm.complete(endpoint, {"messages": []}, local=local)
+    assert caught.value.code == code

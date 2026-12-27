@@ -72,6 +72,7 @@ async def stream_chat(endpoint: dict, body: dict, *, local: bool) -> AsyncIterat
     body = {**body, "stream": True, "stream_options": {"include_usage": True}}
     calls: dict[int, dict] = {}
     splitter = ThinkSplitter()
+    complete_answer = False
     timeout = LOCAL_TIMEOUT if local else REMOTE_TIMEOUT
     try:
         async with httpx.AsyncClient(timeout=timeout, trust_env=not local) as client, \
@@ -79,12 +80,18 @@ async def stream_chat(endpoint: dict, body: dict, *, local: bool) -> AsyncIterat
             if reply.status_code >= 400:
                 raise _error(reply.status_code, (await reply.aread()).decode("utf-8", "replace"), local)
             async for line in reply.aiter_lines():
-                if not line.startswith("data:") or line.strip() == "data: [DONE]":
+                if not line.startswith("data:"):
+                    continue
+                if line[5:].strip() == "[DONE]":
+                    complete_answer = True
                     continue
                 for event in _events(json.loads(line[5:]), calls, splitter):
+                    complete_answer = complete_answer or event[0] == "finish"
                     yield event
     except httpx.HTTPError as error:
         raise AppError("engine_crashed" if local else "connection_failed", 502) from error
+    if not complete_answer:   # a crash can also look like a normal end of the connection
+        raise AppError("engine_crashed" if local else "connection_failed", 502)
     for piece in splitter.finish():
         yield piece
     if calls:
